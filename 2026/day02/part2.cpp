@@ -11,40 +11,20 @@ const std::map<char, int> POSITIONS{
     {'b', 4},
     {'v', 5}
 };
-const std::map<char, std::string> PREFERENCE_ORDERS{
-    {'r', "rvbgyo"},
-    {'o', "orvbgy"},
-    {'y', "yorvbg"},
-    {'g', "gyorvb"},
-    {'b', "bgyorv"},
-    {'v', "vbgyor"}
+const std::map<char, int> PREFERENCE_ORDERS{
+    {'r', 0},
+    {'v', 1},
+    {'b', 2},
+    {'g', 3},
+    {'y', 4},
+    {'o', 5}
 };
 
-auto longest_ordering(std::string_view path, const std::map<char, std::string>& preference_orders) -> std::string {
-    std::map<char, int> remaining_chars = [&] {
-        std::map<char, int> character_counts{};
-        for (char c : path)
-            ++character_counts[c];
-        return character_counts;
-    }();
-
-    char current{'r'};
-    int num_chars_left{static_cast<int>(path.length())};
-    std::string longest_path{};
-
-    while (num_chars_left > 0) {
-        for (char c : preference_orders.at(current)) {
-            if (remaining_chars[c] > 0) {
-                longest_path += c;
-                remaining_chars[c]--;
-                break;
-            }
-        }
-
-        --num_chars_left;
-    }
-
-    return longest_path;
+auto longest_ordering(std::string path, const std::map<char, int>& preference_orders) -> std::string {
+    std::ranges::sort(path, {}, [&](char c) {
+        return preference_orders.at(c);
+    });
+    return path;
 }
 
 auto compute_distance(std::string_view path, const std::map<char, int>& positions) -> long long {
