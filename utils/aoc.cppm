@@ -35,8 +35,8 @@ export namespace aoc {
 }
 
 template<std::integral T, std::integral U>
-    requires std::is_signed_v<T> ==
-std::signed_integral<U> [[nodiscard]] auto modulo(const T dividend, const U modulus) -> std::common_type_t<T, U> {
+    requires (std::is_signed_v<T> == std::is_signed_v<U>)
+[[nodiscard]] auto modulo(const T dividend, const U modulus) -> std::common_type_t<T, U> {
     using V = std::common_type_t<T, U>;
     const V result = static_cast<V>(dividend) % static_cast<V>(modulus);
     return result < 0 ? result + static_cast<V>(modulus) : result;
